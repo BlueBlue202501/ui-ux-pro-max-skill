@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台灣 AI 生態系建構計畫 | 數位發展部</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #7c3aed;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --bg-dark: #0f172a;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-pattern {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(37, 99, 235, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(6, 182, 212, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 14px;
+            color: var(--accent);
+            margin-bottom: 32px;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease-out 0.1s both;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin-bottom: 48px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-partners {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        .partner-tag {
+            padding: 12px 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .partner-tag:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .partner-tag.primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* Problem Section */
+        .problem-card {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(239, 68, 68, 0.05) 100%);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 24px;
+            padding: 48px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .problem-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(239, 68, 68, 0.2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 36px;
+        }
+
+        .problem-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            color: #fca5a5;
+        }
+
+        .problem-card p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Solution Arrow */
+        .solution-arrow {
+            text-align: center;
+            padding: 40px 0;
+            font-size: 48px;
+            color: var(--primary);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        /* Solution Card */
+        .solution-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 24px;
+            padding: 48px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .solution-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--success), var(--accent));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 36px;
+        }
+
+        .solution-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--success), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .solution-tags {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
+        .solution-tag {
+            padding: 8px 16px;
+            background: rgba(16, 185, 129, 0.2);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Three Pillars */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .pillar-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px 32px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pillar-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.2);
+        }
+
+        .pillar-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .pillar-number {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .pillar-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .pillar-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Roles Section */
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .role-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .role-card:hover {
+            border-color: var(--accent);
+        }
+
+        .role-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .role-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .role-card:nth-child(1) .role-icon {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .role-card:nth-child(2) .role-icon {
+            background: linear-gradient(135deg, var(--accent), var(--success));
+        }
+
+        .role-card:nth-child(3) .role-icon {
+            background: linear-gradient(135deg, var(--warning), #ef4444);
+        }
+
+        .role-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .role-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .role-list {
+            list-style: none;
+        }
+
+        .role-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-secondary);
+        }
+
+        .role-list li:last-child {
+            border-bottom: none;
+        }
+
+        .role-list li::before {
+            content: '→';
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Vision Section */
+        .vision-card {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.15) 0%, rgba(124, 58, 237, 0.15) 100%);
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            border-radius: 32px;
+            padding: 64px 48px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vision-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.1) 0%, transparent 50%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .vision-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .vision-icon {
+            font-size: 64px;
+            margin-bottom: 24px;
+        }
+
+        .vision-card h3 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .vision-features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .vision-feature {
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 100px;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Quote Section */
+        .quote-section {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .quote-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 80px 24px;
+        }
+
+        .quote-mark {
+            font-size: 80px;
+            line-height: 1;
+            color: var(--primary);
+            opacity: 0.5;
+        }
+
+        .quote-text {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 300;
+            line-height: 1.6;
+            margin: 24px 0;
+        }
+
+        .quote-text strong {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            padding: 48px 24px;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            animation: fadeInUp 0.8s ease-out 0.5s both;
+        }
+
+        .scroll-indicator span {
+            width: 24px;
+            height: 40px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 2px;
+            animation: scrollDown 2s infinite;
+        }
+
+        @keyframes scrollDown {
+            0% { opacity: 1; top: 8px; }
+            100% { opacity: 0; top: 20px; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 40px 16px;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .problem-card,
+            .solution-card,
+            .vision-card {
+                padding: 32px 24px;
+            }
+
+            .pillar-card,
+            .role-card {
+                padding: 28px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">
+                <span>數位發展部 × 國網中心 × Cameo</span>
+            </div>
+            <h1>台灣 <span>AI 生態系</span><br>建構計畫</h1>
+            <p class="hero-subtitle">
+                結合國網中心的運算能力與 Cameo 的 Agentic AI 技術，
+                打造「敏感 + 高品質」的主權 AI 基礎設施
+            </p>
+            <div class="hero-partners">
+                <div class="partner-tag primary">數位發展部</div>
+                <div class="partner-tag">國家高速網路與計算中心</div>
+                <div class="partner-tag">Cameo</div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+            向下捲動
+        </div>
+    </section>
+
+    <!-- Problem & Solution -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">核心議題</span>
+                <h2 class="section-title">為什麼需要這個計畫？</h2>
+            </div>
+
+            <div class="problem-card">
+                <div class="problem-icon">⚠️</div>
+                <h3>政府機關的兩難困境</h3>
+                <p>各機關需要 AI 能力來提升效率，但同時擔憂資料外洩風險。<br>
+                現有方案難以同時滿足「資安」與「品質」的雙重需求。</p>
+            </div>
+
+            <div class="solution-arrow">↓</div>
+
+            <div class="solution-card">
+                <div class="solution-icon">✓</div>
+                <h3>三方合作的解決方案</h3>
+                <p>整合國網中心的本土模型與 Cameo 的 Agentic AI 技術，<br>
+                在確保資料主權的前提下，提供高品質的 AI 服務。</p>
+                <div class="solution-tags">
+                    <span class="solution-tag">資料在地化</span>
+                    <span class="solution-tag">模型可控</span>
+                    <span class="solution-tag">品質保證</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Three Pillars -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">核心責任</span>
+                <h2 class="section-title">三大使命支柱</h2>
+                <p class="section-desc">透過系統性的生態建構，實現台灣 AI 產業的永續發展</p>
+            </div>
+
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <div class="pillar-number">1</div>
+                    <h3>提升 AI 素養</h3>
+                    <p>透過實際應用案例，協助政府機關建立 AI 應用能力，降低技術導入門檻</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-number">2</div>
+                    <h3>扶植本土廠商</h3>
+                    <p>建立開放評測機制，讓國內 AI 業者有公平競爭的舞台，促進產業健康發展</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-number">3</div>
+                    <h3>推進 AI 主權</h3>
+                    <p>降低對國外模型的依賴，培育符合在地需求的 AI 技術，確保數位主權</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Role Distribution -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">協作架構</span>
+                <h2 class="section-title">三方角色分工</h2>
+                <p class="section-desc">明確的職責劃分，確保計畫高效推進</p>
+            </div>
+
+            <div class="roles-grid">
+                <div class="role-card">
+                    <div class="role-header">
+                        <div class="role-icon">🏛️</div>
+                        <div>
+                            <div class="role-title">數位發展部</div>
+                            <div class="role-subtitle">生態系領導者</div>
+                        </div>
+                    </div>
+                    <ul class="role-list">
+                        <li>制定 AI 應用標準與規範</li>
+                        <li>協調跨部會資源整合</li>
+                        <li>推動政策與法規配套</li>
+                        <li>建立評測認證機制</li>
+                    </ul>
+                </div>
+
+                <div class="role-card">
+                    <div class="role-header">
+                        <div class="role-icon">🖥️</div>
+                        <div>
+                            <div class="role-title">國網中心</div>
+                            <div class="role-subtitle">技術與模型提供者</div>
+                        </div>
+                    </div>
+                    <ul class="role-list">
+                        <li>提供高效能運算資源</li>
+                        <li>開發與維護本土 AI 模型</li>
+                        <li>確保資料安全與合規</li>
+                        <li>技術研發與創新</li>
+                    </ul>
+                </div>
+
+                <div class="role-card">
+                    <div class="role-header">
+                        <div class="role-icon">🚀</div>
+                        <div>
+                            <div class="role-title">Cameo</div>
+                            <div class="role-subtitle">技術執行夥伴</div>
+                        </div>
+                    </div>
+                    <ul class="role-list">
+                        <li>Agentic AI 技術整合</li>
+                        <li>應用場景開發與優化</li>
+                        <li>使用者體驗設計</li>
+                        <li>系統部署與維運</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision -->
+    <section>
+        <div class="container">
+            <div class="vision-card">
+                <div class="vision-content">
+                    <div class="vision-icon">🎯</div>
+                    <h3>打造台灣權威 AI 應用認證平台</h3>
+                    <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                        從「工具提供者」轉型為「AI 生態系領導者與標準制定者」，<br>
+                        建立開放競爭平台，讓政府提供公開資料集，邀請所有 AI 廠商參與，<br>
+                        打造「台灣 AI 模型排行榜」，成為亞太區標竿平台。
+                    </p>
+                    <div class="vision-features">
+                        <span class="vision-feature">開放競爭機制</span>
+                        <span class="vision-feature">公開資料集</span>
+                        <span class="vision-feature">模型排行榜</span>
+                        <span class="vision-feature">亞太標竿</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote -->
+    <section class="quote-section">
+        <div class="quote-content">
+            <div class="quote-mark">"</div>
+            <p class="quote-text">
+                真正的領導者<strong>搭建平台，讓他人發光</strong>，<br>
+                而非自己站在最前面。
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">Taiwan AI Ecosystem</div>
+        <p>數位發展部 × 國網中心 × Cameo 聯合推動</p>
+    </footer>
+</body>
+</html>
